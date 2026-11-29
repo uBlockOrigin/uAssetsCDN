@@ -1,7 +1,7 @@
 ! Title: uBlock filters
 ! Expires: 5 days
-! Last modified: Sat, 28 Nov 2026 19:46:27 +0000
-! Diff-Path: ../patches/2026.11.29.29.patch#ublock-filters
+! Last modified: Sun, 29 Nov 2026 08:36:31 +0000
+! Diff-Path: ../patches/2026.11.29.519.patch#ublock-filters
 ! Diff-Expires: 317 minutes
 ! License: https://github.com/uBlockOrigin/uAssets/blob/master/LICENSE
 ! *** uAssets:filters/filters.txt ***
@@ -9642,7 +9642,7 @@ pcbolsa.com##^script:has-text(/"v4ac1eiZr0"|""\)\.split\(","\)\[4\]|(\.localStor
 futbin.com##.ad-container
 ! split
 followfollow.com,sporcle.com,tapology.com,wsj.com##+js(rmnt, script, admiral, excludes, '/,\\"|self\.__next|pageProps/')
-foxbusiness.com,foxnews.com,huskermax.com,iphoneincanada.ca,premierguitar.com,techcrunch.com##+js(rmnt, script, adblockerDisabled, excludes, '/,\\"|self\.__next|pageProps/')
+foxbusiness.com,foxnews.com,huskermax.com,iphoneincanada.ca,kiiitv.com,premierguitar.com,techcrunch.com##+js(rmnt, script, adblockerDisabled, excludes, '/,\\"|self\.__next|pageProps/')
 7daystodie-servers.com,apnews.com,cwtv.com,gameslantern.com,hytale-servers.net,minecraft-schematics.com,rust-servers.net##+js(rmnt, script, /admiral|-engaged/, excludes, \,\")
 cwtv.com,marketwatch.com##+js(rmnt, script, []).push(arguments), excludes, '/,\\"|self\.__next|pageProps/')
 portail-assurance.ca,sporcle.com##+js(rmnt, script, /\.cmd\.unshift|adblockerDisabled/, excludes, \,\")
@@ -9761,6 +9761,7 @@ athlonsports.com,autoblog.com,bikemag.com,dengarden.com,mensfitness.com,mensjour
 ||storage.googleapis.com/pravda-ad-script/
 ||s.w-x.co/helios/twc/
 /polite-msg-js/|$script,1p
+kiiitv.com##+js(rmnt, script, _abtest)
 ! !SECTION: Admiral
 ! SECTION: Ad-Shield
 !#if cap_html_filtering
@@ -23821,13 +23822,11 @@ cdn256.xyz###overover
 cdn256.xyz###obrazek
 sportzonline.site###html1
 qatarstreams.me##button[data-openuri*="/4/"]
-||gkstreams2.click/img/ads/
-||gkstreams1.click/img/ads/
+||gkstreams*.click/img/ads/
 gkstreams.*##.ad-banner
 ##button.btn[data-openuri*="/4/"]
 ||kakarotfoot.ru/player/lib.js
-||strmfree.st/analytics.js^
-||strmfree.pk/analytics.js^
+||strmfree.*/analytics.js^
 ||ucast.pro^
 @@||blockietv.xyz/adbdetect/
 ! general
@@ -26424,12 +26423,15 @@ sofaflix.icu##[aria-label*="Quảng cáo"]
 turtle4up.top##+js(nowoif)
 turtle4up.top##+js(json-prune-fetch-response, data.ads_onload ads_onload)
 turtle4up.top##+js(json-prune, stream.ads data.ads_onload ads_onload)
-@@||maimuna.*-probe-$image,domain=maimuna.to
+@@||maimuna.ru^$image,1p
+@@||maimuna.ru^$ghide
 @@||maimuna.to^$image,1p
 @@||maimuna.to^$ghide
-maimuna.to##div[id^="maimunka-ad-"]
-maimuna.to##+js(spoof-css, div[id^="maimunka-ad-"], display, block)
+maimuna.ru,maimuna.to##div[id^="maimunka-ad-"]
+maimuna.ru,maimuna.to##+js(spoof-css, div[id^="maimunka-ad-"], display, block)
 5play.org##.nx-ad
 5play.app##+js(nowoif, _blank)
 5play.app##+js(rpnt, script, count < 0, count > 0)
 ansembed.net##+js(nowoif)
+aryplus.tv##+js(no-fetch-if, method:HEAD)
+aryplus.tv##.col-sm-12.col-lg-3.fix-title.mobileMT-40.text-center:has(div[id^="gpt-slot-"])
