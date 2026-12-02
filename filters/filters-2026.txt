@@ -1,5 +1,5 @@
 ! Title: uBlock filters (2026)
-! Last modified: Tue, 01 Dec 2026 05:26:58 +0000
+! Last modified: Wed, 02 Dec 2026 01:03:50 +0000
 ! Description: Filters optimized for uBlock, to be used along EasyList
 ! Homepage: https://github.com/uBlockOrigin/uAssets
 ! License: https://github.com/uBlockOrigin/uAssets/blob/master/LICENSE
@@ -1541,7 +1541,7 @@ apps2app.com##+js(nowoif, _blank)
 apps2app.com##.ads
 
 ! https://github.com/uBlockOrigin/uAssets/issues/35448
-ilforumdeibrutti.is##+js(rmnt, script, adblock)
+ilforumdeibrutti.is##+js(rmnt, script, /adblock|simgad|publishertag|ad-banner|getcomputedstyle|offsetheight/i)
 
 ! https://github.com/uBlockOrigin/uAssets/issues/33555
 ||imasdk.googleapis.com/js/sdkloader/ima3.js$script,redirect=google-ima.js,domain=i24news.tv
@@ -2576,6 +2576,11 @@ zokaj.net##.zokaj-dlm-player-overlay:remove()
 
 ! https://github.com/uBlockOrigin/uAssets/issues/35566
 ||gayforfans.com/ac.js^
+!#if !cap_html_filtering
+gayforfans.com##+js(rmnt, script, window.open)
+!#else
+gayforfans.com##^script:has-text(window.open)
+!#endif
 
 ! https://github.com/AdguardTeam/AdguardFilters/issues/248530
 vidload.online##+js(rpnt, script, "popup_enabled":1, "popup_enabled":0)
@@ -2588,3 +2593,6 @@ koddo.to##+js(json-prune, *, rot_url)
 koddo.to##+js(json-prune, *, pop_type)
 ||ironedbaloounfitly.cfd^
 ||worncalmy.cfd^
+
+! https://github.com/uBlockOrigin/uAssets/issues/35614
+old-young.vip,russian18.vip,homexxx.vip,girlxxx.vip,cn-av.vip,thaiav.org,bbcuck.com,anime-jav.vip##+js(rmnt, script, detectAdBlock)
