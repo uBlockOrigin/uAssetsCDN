@@ -5,6 +5,11 @@ on:
   schedule:
     - cron: '11 */1 * * *'
   workflow_dispatch:
+    inputs:
+      respect_update_period:
+        description: Respect the five-hour update period
+        type: boolean
+        default: false
 
 jobs:
   publish:
@@ -37,7 +42,7 @@ jobs:
           UPDATE_PERIOD_IN_HOURS=5
           echo "CAN_DO=$(node ./need-patch.mjs delay="$UPDATE_PERIOD_IN_HOURS")" >> $GITHUB_ENV
       - name: Workflow check
-        if: ${{ env.CAN_DO != 'yes' && github.event_name == 'workflow_dispatch' }}
+        if: ${{ env.CAN_DO != 'yes' && github.event_name == 'workflow_dispatch' && !inputs.respect_update_period }}
         run: |
           echo "CAN_DO=yes" >> $GITHUB_ENV
       - name: Generate version string
