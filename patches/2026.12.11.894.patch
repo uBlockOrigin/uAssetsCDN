@@ -1,8 +1,8 @@
-diff name:ublock-annoyances lines:15 checksum:8fa068e620
+diff name:ublock-annoyances lines:15 checksum:fa3498b49c
 d3 2
 a4 2
 ! Last modified: Mon, 14 Dec 2026 14:29:12 +0000
-! Diff-Path: ../patches/2026.12.16.254.patch#ublock-annoyances
+! Diff-Path: ../patches/2026.12.16.480.patch#ublock-annoyances
 d1342 1
 a1342 1
 iplayerhls.com,morencius.com,hanerix.com,vibuxer.com,audinifer.com,minochinos.com,callistanise.com,bysefujedu.com##+js(set, HTMLDivElement.prototype.oncontextmenu, null)
@@ -14,22 +14,22 @@ www.reddit.com##div[id^="configured-xpromo-"]:remove()
 d4180 1
 a4180 1
 hd.kinopoisk.ru,www.kinopoisk.ru##+js(trusted-set-cookie, disable_server_sso_redirect, 1, 1year)
-diff name:ublock-badware lines:6 checksum:7c98c2159c
+diff name:ublock-badware lines:6 checksum:cdb5a0b6df
 d3 2
 a4 2
 ! Last modified: Sun, 13 Dec 2026 21:32:14 +0000
-! Diff-Path: ../patches/2026.12.16.254.patch#ublock-badware
+! Diff-Path: ../patches/2026.12.16.480.patch#ublock-badware
 a4966 1
 ||techsequire.com/getter.php$all
-diff name:ublock-experimental lines:3 checksum:ad979c5f88
+diff name:ublock-experimental lines:3 checksum:f723eebe24
 d4 1
 a4 1
-! Diff-Path: ../patches/2026.12.16.254.patch#ublock-experimental
-diff name:ublock-filters lines:142 checksum:547f2a2a4c
+! Diff-Path: ../patches/2026.12.16.480.patch#ublock-experimental
+diff name:ublock-filters lines:143 checksum:8b38964279
 d3 2
 a4 2
-! Last modified: Tue, 15 Dec 2026 19:04:31 +0000
-! Diff-Path: ../patches/2026.12.16.254.patch#ublock-filters
+! Last modified: Wed, 16 Dec 2026 06:50:08 +0000
+! Diff-Path: ../patches/2026.12.16.480.patch#ublock-filters
 d3598 1
 a7588 12
 @@||work.ink^$ghide
@@ -120,8 +120,8 @@ allisonargueworker.com,arianathankspecial.com,ashleyhardat.com,bryantenunder.com
 d10524 1
 a10524 1
 /^[0-9a-z]{5,12}\.[a-z]{3}\/e\/[0-9A-Za-z]{10,15}\b/##+js(aeld, click, /^function\(\)\{const t=Date\.now.+window\.open\(e\.url/)
-d15183 3
-d15187 5
+d15175 1
+d15183 10
 a15192 1
 pinterest.com##+js(edit-outbound-object, Array.prototype.filter, $.*[?.is_promoted==true])
 d15689 1
@@ -155,7 +155,7 @@ vidbox.dev,vidbox.vc,vidbox.ac##button[aria-label="Continue to player"]
 a26057 2
 danet.vn##+js(no-fetch-if, method:HEAD)
 danet.vn##+js(set, HTMLScriptElement.prototype.onload, noopFunc)
-a26310 12
+a26310 13
 javideo.net##+js(nowoif)
 javeve.tv##+js(rmnt, script, puURL)
 javeve.tv##.text-center.pb-e-lg-40.pb-3
@@ -168,11 +168,12 @@ porofessor.gg##+js(rmnt, script, poroAdblockWall)
 express.co.uk##div[style^="bottom: 0px; left: 0px; position: fixed; width:"][style*="z-index: "]
 ||tranimaci.com/api/ads?$xhr,1p
 tranimaci.com##+js(trusted-replace-argument, JSON.parse, 0, repl:/"preRollAds":/"noPreRollAds":/, condition, preRollAds)
-diff name:ublock-privacy lines:11 checksum:141d4940d8
+@@||lequipe.fr^$ghide
+diff name:ublock-privacy lines:11 checksum:e1cb6a4810
 d3 2
 a4 2
 ! Last modified: Mon, 14 Dec 2026 14:24:04 +0000
-! Diff-Path: ../patches/2026.12.16.254.patch#ublock-privacy
+! Diff-Path: ../patches/2026.12.16.480.patch#ublock-privacy
 d437 1
 a437 1
 !||bing.com/web/xlsc.aspx
@@ -180,11 +181,11 @@ d2139 2
 a2141 2
 ||e.browser.lol^
 ||api.browser.lol/v7/client/logs
-diff name:ublock-quick-fixes lines:109 checksum:43e3e36309
+diff name:ublock-quick-fixes lines:117 checksum:ecfa1f430e
 d3 2
 a4 2
-! Last modified: Tue, 15 Dec 2026 19:47:29 +0000
-! Diff-Path: ../patches/2026.12.16.254.patch#ublock-quick-fixes
+! Last modified: Wed, 16 Dec 2026 05:12:09 +0000
+! Diff-Path: ../patches/2026.12.16.480.patch#ublock-quick-fixes
 d258 1
 a258 1
 bing.com##+js(no-xhr-if, /web/xlsc.aspx)
@@ -197,9 +198,17 @@ a386 1
 bus-location.1507t.xyz#@#.ad-area:not(.ad-box, .text-ad)
 d424 3
 d448 3
-a450 92
-socialxup.com##a:has([data-track])
-socialxup.com##div[role="complementary"] > div > div > div:not([class="flex items-center gap-2.5 rounded-lg p-2 hover:bg-gray-50 transition-colors"])
+a450 100
+!#if !cap_html_filtering
+socialxup.com##+js(refresh-defuser)
+socialxup.com##+js(rmnt, script, /location\..+xdepot/)
+!#else
+socialxup.com##^script:has-text(location)
+socialxup.com##^meta[http-equiv="refresh" i]
+!#endif
+socialxup.com##[data-track] a
+socialxup.com##div[role="complementary"] > div > div > div:not(:has(> a))
+socialxup.com##p:has(a[href*="xdepot.link"])
 ||intercelestial.com^$~doc,~beacon
 ||pahe.plus^$~doc
 @@||pahe.plus/cloud_theme/build/js/script.min.js?ver=6.6.3|$script,1p
@@ -290,18 +299,18 @@ intercelestial.com,pahe.plus,srnky.com,clksz.com,aii.sh,lnbzi.com,tpi.li,oii.la#
 intercelestial.com,pahe.plus,srnky.com,clksz.com,aii.sh,lnbzi.com,tpi.li,oii.la##body:style(overflow: auto !important)
 @@.js$xhr,domain=aii.sh|lnbzi.com|clksz.com|tpi.li|oii.la|srnky.com
 $script,1p,replace=/function\s*\(\s*\)\s*\{\s*\(function\s*\(\s*\)\s*\{\s*var/function(){return;(function(){return; var/g,domain=clksz.com|srnky.com|intercelestial.com|pahe.plus|aii.sh|lnbzi.com|tpi.li|oii.la
-diff name:ublock-unbreak lines:6 checksum:c603dad6e3
+diff name:ublock-unbreak lines:6 checksum:25b789f64d
 d3 2
 a4 2
 ! Last modified: Tue, 15 Dec 2026 07:12:39 +0000
-! Diff-Path: ../patches/2026.12.16.254.patch#ublock-unbreak
+! Diff-Path: ../patches/2026.12.16.480.patch#ublock-unbreak
 a2887 1
 ||dmt.fidelity.com/prod/meas/$badfilter
-diff name:easylist lines:5456 checksum:c5c9952192
+diff name:easylist lines:5456 checksum:4c140a3d5f
 d4 2
 a5 2
 ! Last modified: Tue, 15 Dec 2026 23:50:33 +0000
-! Diff-Path: ../patches/2026.12.16.254.patch#easylist
+! Diff-Path: ../patches/2026.12.16.480.patch#easylist
 d788 1
 a788 1
 ://ads.$~image,~xmlhttprequest,domain=~abendblatt.de|~ads.8designers.com|~ads.ac.uk|~ads.adstream.com.ro|~ads.allegro.pl|~ads.am|~ads.amazon|~ads.apple.com|~ads.atmosphere.copernicus.eu|~ads.axon.ai|~ads.band|~ads.bestprints.biz|~ads.bikepump.com|~ads.brave.com|~ads.buscaempresas.co|~ads.business.bell.ca|~ads.cafebazaar.ir|~ads.chewy.com|~ads.colombiaonline.com|~ads.comeon.com|~ads.coupang.com|~ads.cs.washington.edu|~ads.cvut.cz|~ads.dcinside.com|~ads.doordash.com|~ads.dosocial.ge|~ads.dosocial.me|~ads.doximity.com|~ads.elevateplatform.co.uk|~ads.ferrarichat.com|~ads.finance|~ads.flytant.com|~ads.fund|~ads.google.cn|~ads.google.com|~ads.gree.net|~ads.gurkerl.at|~ads.harvard.edu|~ads.instacart.com|~ads.jiosaavn.com|~ads.kaipoke.biz|~ads.kifli.hu|~ads.knuspr.de|~ads.listonic.com|~ads.luarmor.net|~ads.magalu.com|~ads.mark8iq.io|~ads.mercadolibre.com.ar|~ads.mercadolibre.com.cl|~ads.mercadolibre.com.co|~ads.mercadolibre.com.ec|~ads.mercadolibre.com.mx|~ads.mercadolibre.com.pe|~ads.mercadolibre.com.ve|~ads.mercadolivre.com.br|~ads.mgid.com|~ads.microsoft.com|~ads.midwayusa.com|~ads.misskey.io|~ads.mobilebet.com|~ads.mojagazetka.com|~ads.msstate.edu|~ads.mst.dk|~ads.mt|~ads.mts.ru|~ads.naver.com|~ads.nc|~ads.nipr.ac.jp|~ads.olx.pl|~ads.openai.com|~ads.palmettostatearmory.com|~ads.pandauth.com|~ads.pinterest.com|~ads.privacy.qq.com|~ads.realizeperformance.com|~ads.remix.es|~ads.rohlik.cz|~ads.rohlik.group|~ads.route.cc|~ads.safi-gmbh.ch|~ads.scotiabank.com|~ads.selfip.com|~ads.shopee.cn|~ads.shopee.co.th|~ads.shopee.com.br|~ads.shopee.com.mx|~ads.shopee.com.my|~ads.shopee.kr|~ads.shopee.ph|~ads.shopee.pl|~ads.shopee.sg|~ads.shopee.tw|~ads.shopee.vn|~ads.siriusxmmedia.com|~ads.smartnews.com|~ads.snapchat.com|~ads.socialtheater.com|~ads.sociogram.com|~ads.spotify.com|~ads.studyplus.co.jp|~ads.taboola.com|~ads.tiktok.com|~ads.tuver.ru|~ads.twitter.com|~ads.typepad.jp|~ads.uap.company|~ads.umd.edu|~ads.us.tiktok.com|~ads.viksaffiliates.com|~ads.vk.com|~ads.vk.ru|~ads.watson.ch|~ads.wildberries.ru|~ads.woori.team|~ads.x.com|~ads.yandex|~cremonaoggi.it|~nextdoor.co.uk|~nextdoor.com|~nextdoor.de|~nextdoor.nl|~reempresa.org
@@ -5754,11 +5763,11 @@ d82033 1
 a82895 2
 @@||adnz.co/dmp/publisher.js$domain=finanzen.ch
 @@||adnz.co/header.js?adTagId=$domain=finanzen.ch
-diff name:easyprivacy lines:119 checksum:bc3256a4f7
+diff name:easyprivacy lines:119 checksum:0c09363d6e
 d4 2
 a5 2
 ! Last modified: Tue, 15 Dec 2026 23:50:33 +0000
-! Diff-Path: ../patches/2026.12.16.254.patch#easyprivacy
+! Diff-Path: ../patches/2026.12.16.480.patch#easyprivacy
 a490 1
 /baker?dtstmp=
 a1611 1
