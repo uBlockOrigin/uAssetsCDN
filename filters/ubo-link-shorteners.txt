@@ -1,5 +1,5 @@
 ! Title: uBlock filters – Link shorteners
-! Last modified: Wed, 30 Dec 2026 23:23:45 +0000
+! Last modified: Thu, 31 Dec 2026 17:00:18 +0000
 ! Expires: 5 days
 ! Description: Filters optimized for uBlock, to be used along EasyList
 ! Homepage: https://github.com/uBlockOrigin/uAssets
@@ -514,6 +514,9 @@ amanguides.com,highkeyfinance.com##+js(rmnt, script, deblocker)
 @@*$ghide,domain=cuttty.com|exeygo.com
 @@||centratag.com^$xhr,script,domain=cuttty.com|exeygo.com
 @@*$xhr,domain=exeygo.com,to=adservice.google.com|as.casalemedia.com|track.adform.net|fastlane.rubiconproject.com|static.criteo.net|cdn.taboola.com|widgets.outbrain.com|b.scorecardresearch.com|sads.adsboosters.xyz|scripts.cleverwebserver.com|dampedvisored.com|orbsdiacle.com|kk.vaudona.com
+@@||cleverwebserver.com^$script,image,domain=exeygo.com
+||clvrads.com^$domain=exeygo.com
+exeygo.com##body > div[id^="clever-"]
 cuttty.com,exeygo.com##.steps-to-earn, .flex.share-icons-container, .register-banner, fieldset, .partners-container, .actions, .earning-steps, article:has(p), footer, header
 cuttty.com,exeygo.com##+js(set, blurred, false)
 cuttty.com,exeygo.com##+js(aeld, DOMContentLoaded, history.go)
@@ -1885,13 +1888,19 @@ pahe.ink##+js(aeld, click, /isTrusted|defaultPrevented|ctrlKey|metaKey|shiftKey|
 !#if cap_html_filtering
 pahe.ink##^script:not([src]):min-text-length(5000)
 pahe.ink##^script[data-no-optimize]
-pahe.ink##^script:not([src], [type$="json"], [type="speculationrules"]):min-text-length(200):not(:has-text(/^\s*(?:var (?:PT_CV_PUBLIC|tie) = \{[^()]*\};[^()]*$|\( \( dropdownId \) => \{[\s\S]{600,900}$|\(\(\)=>\{'use strict';let loaded=!1,scrolled=[\s\S]{900,1200}$)/))
+pahe.ink##^script:not([src], [type$="json"], [type="speculationrules"]):not(:has-text(/^\s*(?:var (?:PT_CV_PUBLIC|tie|HCaptchaMainObject) = \{[^()]*\};[^()]*$|window\.dataLayer = [\s\S]{0,160}$|jQuery\(document\)\.ready\(\s*function\s*\(\$?\)\s*\{\s*jQuery\("(?:\.menu-item|ul\.tabs-nav)"\)[\s\S]{0,90}$|\( \( dropdownId \) => \{[\s\S]{600,900}$|\(\(\)=>\{'use strict';let loaded=!1,scrolled=[\s\S]{900,1200}$)/))
 pahe.ink##^link[rel="stylesheet"]:not([id])
 pahe.ink##^style[media*="("]
-pahe.ink##^style:not(:has-text(/^\s*(?:\/\*\s*\* Custom CSS for Pahe|\/\*! This file is auto-generated \*\/\s*\.wp-|\.h-captcha\{|:root\{--wp-|body\{\s*font-family:|img\.wp-smiley|\.(?:entry|post-inner) (?:ul)?\.tabs-nav ?\+ ?(?:div)?\.pane|\.fluid-width-video-wrapper\{|img:is\(\[sizes)/))
+pahe.ink##^style:not(:has-text(/^\s*(?:\/\*\s*\* Custom CSS for Pahe[\s\S]{0,28500}|\/\*! This file is auto-generated \*\/\s*\.wp-[\s\S]{0,400}|\.h-captcha\{[\s\S]{0,4700}|:root\{--wp-block-[\s\S]{0,4700}|:root\{--wp--preset--[\s\S]{0,9800}|body\{\s*font-family:[\s\S]{0,4200}|(?:img\.wp-smiley|\.(?:entry|post-inner) (?:ul)?\.tabs-nav ?\+ ?(?:div)?\.pane|\.fluid-width-video-wrapper\{|img:is\(\[sizes)[\s\S]{0,360})$/))
 pahe.ink##^style:has-text(/border-image|animation:[^;}]*\b(?:backwards|both)\b|\/wp-content\/uploads\/|\\(?:0000[4-7][0-9a-f]|0{0,3}[4-7][0-9a-f](?![0-9a-f]))/i)
 pahe.ink##^template
 !#endif
+pahe.ink##:is(.inner-wrapper, #main-content, .content, .cat-box, .cat-box-content, .entry, .post-inner, .post-listing, .post-tabs-ver, .pane, .pt-cv-view, .pt-cv-page, .timeline-archive, .items-outer, .az-listing) > :is(div, section, article, aside):not([class], [id], [align])
+pahe.ink##:is(#main-content, #main-content :is(.content, .cat-box, .cat-box-content, .entry, .post-inner, .post-listing, .item-list, .box, .timeline, .items-outer))::before:style(content: none !important;)
+pahe.ink###main-content :is(.content, .cat-box, .cat-box-content, .entry, .post-inner, .post-listing, .item-list, .box, .timeline, .items-outer)::after:style(content: none !important;)
+pahe.ink##+js(rmnt, style, /^(?!\s*(?:\/\*\s*\* Custom CSS for Pahe[\s\S]{0\,28500}|\/\*! This file is auto-generated \*\/\s*\.wp-[\s\S]{0\,400}|\.h-captcha\{[\s\S]{0\,4700}|:root\{--wp-block-[\s\S]{0\,4700}|:root\{--wp--preset--[\s\S]{0\,9800}|body\{\s*font-family:[\s\S]{0\,4200}|(?:img\.wp-smiley|\.(?:entry|post-inner) (?:ul)?\.tabs-nav ?\+ ?(?:div)?\.pane|\.fluid-width-video-wrapper\{|img:is\(\[sizes)[\s\S]{0\,360})$)[\s\S]/)
+pahe.ink##+js(rmnt, script, /^(?!\s*(?:\{\s*"|\[\s*\{|var (?:PT_CV_PUBLIC|tie|HCaptchaMainObject) = \{[^()]*\};[^()]*$|window\.dataLayer = [\s\S]{0\,160}$|jQuery\(document\)\.ready\(\s*function\s*\(\$?\)\s*\{\s*jQuery\("(?:\.menu-item|ul\.tabs-nav)"\)[\s\S]{0\,90}$|\( \( dropdownId \) => \{[\s\S]{600\,900}$|\(\(\)=>\{'use strict';let loaded=!1\,scrolled=[\s\S]{900\,1200}$))[\s\S]/)
+||pahe.ink^$csp=img-src https:
 /^https?:\/\/pahe\.ink\/[0-9a-f]{5,12}\/[0-9a-f]{5,12}-[a-z]/$script
 /^https:\/\/pahe\.ink\/(?![^?#]*\.m?js(?:[?#]|$))[^?#]+$/$script,1p,domain=pahe.ink
 /^https:\/\/(?:[^\/?#]+\.)?pahe\.ink\/(?:[^?#0-9]*[0-9]){4}/$script,1p,domain=pahe.ink
@@ -1990,3 +1999,21 @@ financeguidz.com,techbixby.com,healthylifez.com,policiesreview.com,hosttbuzz.com
 
 ! n3x.me => fx.sopwe8.online - anti-adblock
 sopwe8.online##+js(set, googletag._loaded_, true)
+
+! n3x.me => move2link.co => siendu.com - ads, fake buttons
+siendu.com##+js(nowoif)
+siendu.com##+js(set-cookie, m2l_std, 1)
+siendu.com##:has(#next-top) > :not(:has(#next-top), #next-top, #next-bottom)
+siendu.com###next-top :is(span, button:not(:has(> .gap-2)))
+siendu.com##div:has(> iframe[title="Advertisement"])
+go.move2link.co##[class*="bg-move2link-ad"]
+
+! https://get4all.org/go/VDWHjU
+*$script,3p,redirect=noop.js,domain=get4all.org
+@@||get4all.org^$ghide
+get4all.org##+js(no-fetch-if, method:HEAD)
+get4all.org##+js(trusted-replace-argument, Element.prototype.querySelectorAll, 0, json:"script", condition, /^iframe$/)
+get4all.org##+js(spoof-css, script, display, block, _rectw, 468, _recth, 60)
+get4all.org##+js(nowoif)
+get4all.org##+js(trusted-override-element-method, HTMLAnchorElement.prototype.click, a[target="_blank"])
+get4all.org#@#div[class^="ad-"]
