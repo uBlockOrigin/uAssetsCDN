@@ -1,5 +1,5 @@
 ! Title: uBlock₀ filters – Quick fixes
-! Last modified: Fri, 01 Jan 2027 13:12:47 +0000
+! Last modified: Fri, 01 Jan 2027 21:06:14 +0000
 ! Expires: 8 hours
 ! Description: Immediate, temporary filters to fix websites
 ! License: https://github.com/uBlockOrigin/uAssets/blob/master/LICENSE
@@ -9,10 +9,15 @@
 ! aternos anti adb
 @@||hb.vntsm.com/v4/live/vms/sites/aternos.org/index.js$script,domain=aternos.org
 @@||cdn.snigelweb.com/adengine/aternos.org/loader.js$script,domain=aternos.org
-aternos.org##.header-center:style(margin-top:-5000px !important;)
-aternos.org##.sidebar:style(width: 1.745px !important; padding: 1px !important)
-aternos.org##.ad-dfp:style(min-height: 0.1485mm !important; height: 0.1485mm !important;)
-aternos.org###placement-takeover
+aternos.org##body > .body > .header > .header-center:style(margin-top: -5000px !important;)
+aternos.org##body > .body .sidebar:has(> .display):style(width: 0 !important; min-width: 0 !important; padding: 0 !important; overflow: hidden !important;)
+aternos.org##body > .body .display:style(height: 0 !important; min-height: 0 !important; margin: 0 !important; padding: 0 !important;)
+aternos.org##body > .navigation-mobile .display:style(height: 0 !important; min-height: 0 !important; margin: 0 !important; padding: 0 !important;)
+aternos.org##body > .body .instream
+aternos.org##body > #placement-takeover
+aternos.org##+js(ra, onload, script[id][onload], asap, quitAfter, 10)
+aternos.org##+js(aeld, load, /\}\)\(\)\?\(\(\)=>/, elements, window)
+aternos.org##+js(aeld, error, , elements, script)
 
 ! https://www.reddit.com/r/uBlockOrigin/comments/16lmeri/youtube_antiadblock_and_ads_september_18_2023/k1wl8df/
 ! https://github.com/uBlockOrigin/uAssets/issues/30157#issuecomment-8192708782
@@ -634,16 +639,18 @@ pahe.plus##+js(rpnt, script, /\"Got it\!\"\}\;.*/s, "Got it!"};)
 ||pahe.plus^$doc,replace=/(?<=="|>|<!--)(\w{6\,16}?)[^<]{4000\,}\1(?="[\s>]|<\/|-->)//g
 ||intercelestial.com^$doc,replace=/(?<=="|>|<!--)(\w{6\,16}?)[^<]{4000\,}\1(?="[\s>]|<\/|-->)//g
 ||pahe.plus^$doc,replace=/(var (\w+)=\{\}\,(\w+)=\2;(?:\s*(?:\2|\3)\[(?:"(?:[^"\\]|\\.)*"\+?)+\]=(?:(?:"(?:[^"\\]|\\.)*"\+?)+|\w+);)*)(?:(?:(?!(?:\2|\3)\[)[\s\S])+?((?:\s*(?:\2|\3)\[(?:"(?:[^"\\]|\\.)*"\+?)+\]=(?:(?:"(?:[^"\\]|\\.)*"\+?)+|\w+);)+))?(?:(?!(?:\2|\3)\[)[\s\S]){15000\,}?(?:((?:\s*(?:\2|\3)\[(?:"(?:[^"\\]|\\.)*"\+?)+\]=(?:(?:"(?:[^"\\]|\\.)*"\+?)+|\w+);)+)(?:(?!(?:\2|\3)\[)[\s\S])+?)?(?=(?:\s*(?:\2|\3)\[(?:"(?:[^"\\]|\\.)*"\+?)+\]=(?:(?:"(?:[^"\\]|\\.)*"\+?)+|\w+);)*\s*<\/script)/\$1\$4\$5/
-pahe.plus##^body:has(a.get-link) script:not([src]):has-text(/^[\s\S]{15000}/)
 ||pahe.plus^$doc,replace=/(?<=<script>)(?:(?!<\/script)[\s\S]){200\,4000}?(?=var LLPayload=)//
 ||intercelestial.com^$doc,replace=/function \w+\((\w+)\)\{(?=var \w+=!\[\]\,\w+=!\[\]\,[^;]{3\,160};if\(\w+\(\1\,)/\$&\$1['length']=0;/g
 ||intercelestial.com^$doc,replace=/if\((\w+)\)\w+\(\w+\);else (?=(\w+)\(\);\}try\{setTimeout\(function\(\)\{)//g
 ||intercelestial.com^$doc,replace=/(?<=[;\s\/])if(?:\s|\/\*\w*\*\/)*\((?:\s|\/\*\w*\*\/)*(\w+)(?:\s|\/\*\w*\*\/)*\)(?:\s|\/\*\w*\*\/)*\{(?=(?:\s|\/\*\w*\*\/)*(\w+)(?:\s|\/\*\w*\*\/)*=[^;{}]{1\,30};(?:\s|\/\*\w*\*\/)*\w+(?:\s|\/\*\w*\*\/)*\((?:\s|\/\*\w*\*\/)*\);(?:\s|\/\*\w*\*\/)*\w+(?:\s|\/\*\w*\*\/)*\((?:\s|\/\*\w*\*\/)*\);(?:\s|\/\*\w*\*\/)*return(?:\s|\/\*\w*\*\/)*;?(?:\s|\/\*\w*\*\/)*\}(?:\s|\/\*\w*\*\/)*\2(?:\s|\/\*\w*\*\/)*=)/if(\$1&&0){/g
 ||intercelestial.com^$doc,replace=/(?<=\bif(?:\s|\/\*\w*\*\/)*\()(?:\s|\/\*\w*\*\/)*\w+(?:\s|\/\*\w*\*\/)*===[^;{}]{1\,30}\)(?=(?:\s|\/\*\w*\*\/)*(\w+)(?:\s|\/\*\w*\*\/)*\([^;{}]{1\,30}\);(?:\s|\/\*\w*\*\/)*if(?:\s|\/\*\w*\*\/)*\((?:\s|\/\*\w*\*\/)*!--(?:\s|\/\*\w*\*\/)*\w+(?:\s|\/\*\w*\*\/)*\)(?:\s|\/\*\w*\*\/)*\1(?:\s|\/\*\w*\*\/)*\()/!1)/g
 ||intercelestial.com^$doc,replace=/<script([^>]*)>(self\[(?!(?:(?!<\/script)[\s\S])*?function \w+\((\w+)\)\{(?:\w+\['length'\]=0;)?var \w+=!\[\]\,\w+=!\[\]\,[^;]{3\,160};if\(\w+\(\3\,)[\s\S]{100000\,}?)<\/script>/<script\$1>if(0){\$2}<\/script>/
-||pahe.plus^$doc,replace=/(?<=\b\w+\[(?:"(?:[^"\\]|\\.)*"\+?)+\]=")(?=(?:[^"\\]|\\.){250})/)]}/g
-||pahe.plus^$doc,replace=/animation(?:-fill-mode)?:[^;{}]*\b(?:forwards|both)\b[^;{}]*//g
-||pahe.plus^$doc,replace=/(@(?:-\w+-)?keyframes[^{}]+\{\s*(?:to|100%)\s*\{[^{}]*?)\b(?:visibility|opacity|display)\s*:[^;{}]+/\$1/g
+||intercelestial.com^$doc,replace=/(\((?:\s|\/\*\w*\*\/)*\w+(?:\s|\/\*\w*\*\/)*\*(?:\s|\/\*\w*\*\/)*(?:\w+|\([^()]{1\,40}\))(?:\s|\/\*\w*\*\/)*\+(?:\s|\/\*\w*\*\/)*(\w+)(?:\s|\/\*\w*\*\/)*(?:\[[^\]]{1\,80}\]|\.(?:\s|\/\*\w*\*\/)*\w+)(?:\s|\/\*\w*\*\/)*\((?:\s|\/\*\w*\*\/)*\w+(?:\s|\/\*\w*\*\/)*\)(?:\s|\/\*\w*\*\/)*\)(?:\s|\/\*\w*\*\/)*\|(?:\s|\/\*\w*\*\/)*(?:\w+|\([^()]{1\,40}\))(?:\s|\/\*\w*\*\/)*;)/\$1\$2=(t=>t.length>\$2.length?\$2:t.padEnd(\$2.length))([[\/(?<=function \w+\((\w+)\)\{var \w+=)!\[\](\,\w+=)!\[\](?=\,[^;]{3\,160};if\(\w+\(\1\,)\/\,'\$\$1.length=0\$\$20']\,[\/if\(\w+\)\w+\(\w+\);else (?=\w+\(\);\}try\{setTimeout\(function\(\)\{)\/\,'']\,[\/if~\(~\w+~\)~\{(?=~(\w+)~=[^;{}]{1\,30};~\w+~\(~\);~\w+~\(~\);~return~;?~\}~\1~=)\/\,'if(0){']\,[\/\w+~===[^;{}]{1\,30}\)(?=~(\w+)~\([^;{}]{1\,30}\);~if~\(~!--~\w+~\)~\1~\()\/\,'!1)']].reduce((t\,r)=>t.replace(RegExp(r[0].source.replace(\/~\/g\,'(?:\\s|\\x2f\\*\\w*\\*\\x2f)*')\,'g')\,r[1])\,\$2));/g
+||intercelestial.com^$doc,replace=/(\btry(?:\s|\/\*\w*\*\/)*\{(?:\s|\/\*\w*\*\/)*\w+(?:\s|\/\*\w*\*\/)*(?:\[(?:\s|\/\*\w*\*\/)*\w+(?:\s|\/\*\w*\*\/)*\](?:\s|\/\*\w*\*\/)*)?\((?:\s|\/\*\w*\*\/)*)(\w+)(?=(?:\s|\/\*\w*\*\/)*\)(?:\s|\/\*\w*\*\/)*;?(?:\s|\/\*\w*\*\/)*\}(?:\s|\/\*\w*\*\/)*catch\b)/\$1typeof \$2=='string'?[[\/(?<='detected':)(\w+)(?=\,'overlayShown':\1&&)\/\,'\$\$1=!1']\,[\/if~\(~\w+~\)~\{(?=~(\w+)~=[^;{}]{1\,30};~\w+~\(~\);~\w+~\(~\);~return~;?~\}~\1~=)\/\,'if(0){']\,[\/\w+~===[^;{}]{1\,30}\)(?=~(\w+)~\([^;{}]{1\,30}\);~if~\(~!--~\w+~\)~\1~\()\/\,'!1)']].reduce((t\,r)=>t.replace(RegExp(r[0].source.replace(\/~\/g\,'(?:\\s|\\x2f\\*\\w*\\*\\x2f)*')\,'g')\,r[1])\,\$2):\$2/g
+||pahe.plus^$doc,replace=/(\btry(?:\s|\/\*\w*\*\/)*\{(?:\s|\/\*\w*\*\/)*\w+(?:\s|\/\*\w*\*\/)*(?:\[(?:\s|\/\*\w*\*\/)*\w+(?:\s|\/\*\w*\*\/)*\](?:\s|\/\*\w*\*\/)*)?\((?:\s|\/\*\w*\*\/)*)(\w+)(?=(?:\s|\/\*\w*\*\/)*\)(?:\s|\/\*\w*\*\/)*;?(?:\s|\/\*\w*\*\/)*\}(?:\s|\/\*\w*\*\/)*catch\b)/\$1typeof \$2=='string'?[[\/(?<=function \w+\((\w+)\)\{var \w+=)!\[\](\,\w+=)!\[\](?=\,[^;]{3\,160};if\(\w+\(\1\,)\/\,'\$\$1.length=0\$\$20']\,[\/(?<='detected':)(\w+)(?=\,'overlayShown':\1&&)\/\,'\$\$1=!1']\,[\/if~\(~\w+~\)~\{(?=~\w+~=[^;{}]{1\,16};~\w+~\(~\);~if~\(~\w+~\)~\w+~=[^;{}]{1\,16};~else\b)\/\,'if(0){']\,[\/if~\(~(\w+)~\)~return~;~\1~=[^;{}]{1\,16};~(?=\w+~=~\w+~;~if~\()\/\,'return;']].reduce((t\,r)=>t.replace(RegExp(r[0].source.replace(\/~\/g\,'(?:\\s|\\x2f\\*\\w*\\*\\x2f)*')\,'g')\,r[1])\,\$2):\$2/g
+||pahe.plus^$doc,replace=/(\b(\w+)(?:\s|\/\*\w*\*\/)*\+=(?:\s|\/\*\w*\*\/)*\w+(?:\s|\/\*\w*\*\/)*<(?:\s|\/\*\w*\*\/)*(?:\w+|\([^()]{1\,40}\))(?:\s|\/\*\w*\*\/)*\?(?:\s|\/\*\w*\*\/)*\w+(?:\s|\/\*\w*\*\/)*\[(?:\s|\/\*\w*\*\/)*\w+(?:\s|\/\*\w*\*\/)*\](?:\s|\/\*\w*\*\/)*:(?:\s|\/\*\w*\*\/)*\w+(?:\s|\/\*\w*\*\/)*\[(?:\s|\/\*\w*\*\/)*\w+(?:\s|\/\*\w*\*\/)*\](?:\s|\/\*\w*\*\/)*;?(?:\s|\/\*\w*\*\/)*\})/\$1\$2=[[\/if~\(~\w+~\)~\{(?=~\w+~=[^;{}]{1\,16};~\w+~\(~\);~if~\(~\w+~\)~\w+~=[^;{}]{1\,16};~else\b)\/\,'if(0){']\,[\/if~\(~(\w+)~\)~return~;~\1~=[^;{}]{1\,16};~(?=\w+~=~\w+~;~if~\()\/\,'return;']].reduce((t\,r)=>t.replace(RegExp(r[0].source.replace(\/~\/g\,'(?:\\s|\\x2f\\*\\w*\\*\\x2f)*')\,'g')\,r[1])\,\$2);/
+||pahe.plus^$doc,replace=/\bif(?:\s|\/\*\w*\*\/)*\((?:\s|\/\*\w*\*\/)*\w+(?:\s|\/\*\w*\*\/)*\)(?:\s|\/\*\w*\*\/)*\{(?=(?:\s|\/\*\w*\*\/)*\w+(?:\s|\/\*\w*\*\/)*=[^;{}]{1\,16};(?:\s|\/\*\w*\*\/)*\w+(?:\s|\/\*\w*\*\/)*\((?:\s|\/\*\w*\*\/)*\);(?:\s|\/\*\w*\*\/)*if(?:\s|\/\*\w*\*\/)*\((?:\s|\/\*\w*\*\/)*\w+(?:\s|\/\*\w*\*\/)*\)(?:\s|\/\*\w*\*\/)*\w+(?:\s|\/\*\w*\*\/)*=[^;{}]{1\,16};(?:\s|\/\*\w*\*\/)*else\b)/if(0){/
+||pahe.plus^$doc,replace=/\bif(?:\s|\/\*\w*\*\/)*\((?:\s|\/\*\w*\*\/)*(\w+)(?:\s|\/\*\w*\*\/)*\)(?:\s|\/\*\w*\*\/)*return(?:\s|\/\*\w*\*\/)*;(?:\s|\/\*\w*\*\/)*\1(?:\s|\/\*\w*\*\/)*=[^;{}]{1\,16};(?:\s|\/\*\w*\*\/)*(?=\w+(?:\s|\/\*\w*\*\/)*=(?:\s|\/\*\w*\*\/)*\w+(?:\s|\/\*\w*\*\/)*;(?:\s|\/\*\w*\*\/)*if(?:\s|\/\*\w*\*\/)*\()/return;/
 ||intercelestial.com^$csp=script-src * 'unsafe-inline'
 ||pahe.plus^$csp=script-src * 'unsafe-inline'
 ||pahe.plus^$csp=sandbox allow-downloads allow-forms allow-modals allow-orientation-lock allow-pointer-lock allow-presentation allow-same-origin allow-scripts allow-top-navigation
